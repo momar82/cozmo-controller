@@ -1,59 +1,71 @@
-# cozmo-controller
- A Python application for controlling a Cozmo robot using a joystick interface.
-# Cozmo Controller
+<div align="center">
 
-This Python application allows you to control a Cozmo robot using a joystick connected to your computer. It utilizes the Pygame library for joystick input and visualization, as well as the PyCozmo library for communication with the Cozmo robot.
+![Cozmo Controller Banner](docs/images/banner.svg)
 
-## Installation
+# 🎮 Cozmo Controller
 
-### Prerequisites
+### Real-Time Python Joystick & Gamepad Teleoperation Interface for the Anki Cozmo Robot
 
-- Python 3.x
-- Pygame
-- PyCozmo
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![PyCozmo](https://img.shields.io/badge/SDK-PyCozmo-38BDF8?style=for-the-badge)](https://github.com/zayfod/pycozmo)
+[![Pygame](https://img.shields.io/badge/Input-Pygame%20Joystick-EC4899?style=for-the-badge)](https://www.pygame.org/)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-10B981?style=for-the-badge)](LICENSE)
 
-### Steps
+[Overview](#-overview) • [Flowchart](#-control-architecture) • [Installation](#-installation) • [Usage](#-usage--configuration) • [Author](#-author--license)
 
-1. Clone this repository to your local machine:
+</div>
 
-    ```bash
-    git clone https://github.com/your-username/cozmo-controller.git
-    ```
+---
 
-2. Navigate to the cloned directory:
+## 🎯 Overview
 
-    ```bash
-    cd cozmo-controller
-    ```
+**Cozmo Controller** lets you drive and control an **Anki Cozmo** robot directly from your computer using any standard USB or Bluetooth gamepad/joystick — no mobile app required!
 
-3. Install the required Python packages:
+### Key Features
+- **Interactive Pygame Control Panel**: On-screen buttons to connect to Cozmo's Wi-Fi access point (`pywifi`), initialize the `pycozmo` client, and quit cleanly.
+- **Smooth Analog Control with Deadbands**: Configurable deadbands and speed limits for **wheel drive** (`max_wheel_speed = 150.0`), **head tilt** (`max_head_speed = 3.0`), and **forklift arm** (`max_lift_speed = 2.0`).
 
-    ```bash
-    pip install pygame pycozmo
-    ```
+---
 
-## Usage
+## 🗺️ Control Architecture
 
-1. Connect a joystick to your computer.
-2. Run the `cozmo_controller.py` script:
+```mermaid
+flowchart LR
+    PAD["🎮 USB / Bluetooth<br/>Gamepad / Joystick"] -->|"Axes & Buttons"| PG["🐍 Pygame Loop<br/>(cozmo.py + Deadband Filter)"]
+    PG -->|"pywifi"| WIFI["📶 Cozmo Wi-Fi AP<br/>(Cozmo_XXXXXX)"]
+    PG -->|"pycozmo Commands"| COZ["🤖 Anki Cozmo Robot<br/>Wheels • Head • Lift"]
+```
 
-    ```bash
-    python cozmo_controller.py
-    ```
+---
 
-3. Use the joystick controls to interact with Cozmo. You can press different buttons to connect to Cozmo's Wi-Fi network, control Cozmo's movements, check Cozmo's battery level, and quit the application.
+## 🚀 Installation
 
-## Features
+```bash
+git clone https://github.com/momar82/cozmo-controller.git
+cd cozmo-controller
+pip install -r requirements.txt
+```
+*(Core packages: `pygame`, `pycozmo`, `pywifi`.)*
 
-- Connect to Cozmo's Wi-Fi network
-- Control Cozmo's movements using a joystick
-- Monitor Cozmo's battery level
-- Easy-to-use graphical interface
+---
 
-## Contributing
+## ⚙️ Usage & Configuration
 
-Contributions are welcome! If you have any ideas for improvements or new features, feel free to open an issue or submit a pull request.
+1. Open `cozmo.py` and enter your own Cozmo robot's Wi-Fi SSID and passcode (shown on Cozmo's face when you raise/lower its lift on the charger):
+   ```python
+   ssid_Cozmo = 'Cozmo_XXXXXX'         # Replace with your Cozmo Wi-Fi SSID
+   pw_Cozmo   = 'XXXXXX-XXXXXXX-XX'    # Replace with your Cozmo Wi-Fi password
+   ```
+2. Connect a joystick/gamepad to your computer and power on Cozmo.
+3. Run the controller:
+   ```bash
+   python3 cozmo.py
+   ```
+4. Click **Connect Wifi** → **Connect Cozmo** in the Pygame window, then drive Cozmo with your joystick!
 
-## License
+---
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## 👤 Author & License
+
+- **Author**: **Dr. Mohammed Salameh** — GitHub [@momar82](https://github.com/momar82) · 📧 `m.omar82@gmail.com`
+- **License**: Released under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
